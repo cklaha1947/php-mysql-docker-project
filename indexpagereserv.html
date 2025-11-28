@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .parent {
+            display: flex;
+            justify-content: space-between;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .category {
+            width: 500px;
+            height: auto;
+            border: 1px solid black;
+            background-color: chartreuse;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="text-align:center">Admin Panel</h1>
+    <div class="parent">
+        <div class="category">
+            <h2 style="text-align:center">Choose Category</h2>
+            <p style="text-align:center"> <label>Add category: <input type="text" name="category" id="category"></label>
+            </p>
+            <p style="text-align:center"><input type="submit" value="save" id="savecategorybtn"></p>
+        </div>
+
+        <div class="category">
+            <h2 style="text-align:center">Choose Subcategory</h2>
+            <p style="text-align:center" id="selectoption">
+
+
+
+
+            </p>
+            <p style="text-align:center"> <label>Add Subcategory: <input type="text" name="subcategory"
+                        id="subcategory"></label></p>
+            <p style="text-align:center"><input type="submit" value="save" id="savesubcategorybtn"></p>
+        </div>
+        <!--Add products-->
+        <div class="category">
+            <h2 style="text-align:center">Add Products</h2>
+            <p style="text-align:center"><label>Admin ID: <input type="number" name="adminid" id="adminid"></label></p>
+
+            <p style="text-align:center" id="prod-cat"></p>
+            <p style="text-align:center"><button id="subcatbtn">Show Subcategory</button></p>
+            <p style="text-align:center" id="prod-subcat"></p>
+
+            <form id="form1">
+                
+                <p style="text-align:center"><label>Product Title: <input type="text" name="title" id="title"></label>
+                </p>
+                <p style="text-align:center"><label>Product Description: <input type="text" name="description"
+                            id="description"></label></p>
+                <p style="text-align:center"><label>Product Price: <input type="number" name="price" id="price"></label>
+                </p>
+                <p style="text-align:center"><label>Choose Image: <input type="file" name="pimg" id="pimg"></label></p>
+                <p style="text-align:center"><label><input type="submit" name="save" id="save"></label></p>
+            </form>
+
+        </div>
+
+    </div><hr>
+    <h1 style="text-align: center;">My Products</h1>
+    <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>John</td>
+            <td>Doe</td>
+            <td>john@example.com</td>
+          </tr>
+          <tr>
+            <td>Mary</td>
+            <td>Moe</td>
+            <td>mary@example.com</td>
+          </tr>
+          <tr>
+            <td>July</td>
+            <td>Dooley</td>
+            <td>july@example.com</td>
+          </tr>
+        </tbody>
+      </table>
+    
+
+
+
+
+    <script src="./js/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            //catch the admin id from home.html page:-
+                        //start:-
+                            function getQueryParam(param) {
+                                var urlParams = new URLSearchParams(window.location.search);
+                                return urlParams.get(param); // Get the value of the parameter
+                            }
+
+                            // Get the data parameter from the URL and display it
+                            var data = getQueryParam('data');
+                            $('#adminid').val(data);
+
+                            //end:-
+
+
+
+            //category select:-
+            function loadselectoption() {
+                $.ajax({
+                    url: "subcategory.php",
+                    type: "POST",
+                    success: function (data) {
+                        $('#selectoption').html(data);
+                    }
+                });
+            }
+
+            loadselectoption();
+            //product-category-fetch
+            function productcategoryfetch() {
+                $.ajax({
+                    url: "productcat.php",
+                    type: "POST",
+                    success: function (data) {
+                        $('#prod-cat').html(data);
+                    }
+                });
+            }
+            productcategoryfetch();
+            //product-category-fetch-end
+
+            //product category,sub-category fetch from database:-
+            $('#subcatbtn').click(function () {
+                var catid = $('#selectcatprod').val();
+                $.ajax({
+                    url: "subcategoryshow.php",
+                    type: "POST",
+                    data: { catid: catid },
+                    success: function (data) {
+                        $('#prod-subcat').html(data);
+                    }
+                });
+            });
+
+            //category insert:-
+            $('#savecategorybtn').click(function () {
+                var category = $('#category').val();
+                if (category != '') {
+                    $.ajax({
+                        url: "category.php",
+                        type: "POST",
+                        data: { category: category },
+                        success: function (data) {
+                            $('#category').val('');
+                            alert(data);
+                            loadselectoption();
+                        }
+                    });
+                } else {
+                    alert('Please insert unique category name.');
+                }
+
+            });
+
+            //subcategory insert:-
+
+            $('#savesubcategorybtn').click(function () {
+                var catid = $('#selectcat').val();
+                var subcategory = $('#subcategory').val();
+                if (subcategory != '') {
+                    $.ajax({
+                        url: "subcategoryins.php",
+                        type: "POST",
+                        data: { subcategory: subcategory, catid: catid },
+                        success: function (data) {
+                            $('#subcategory').val('');
+                            alert(data);
+                        }
+                    });
+                } else {
+                    alert('Please insert unique Subcategory name.');
+                }
+
+            });
+            //add product:-
+            $('#form1').on("submit", function (e) {
+                e.preventDefault();
+                var formdata = new FormData(this);
+
+                var subcatid = $('#selectsubcat').val();
+                var adminid = $('#adminid').val();
+
+
+                formdata.append("subcatid", subcatid);
+                formdata.append("adminid", adminid);
+
+                $.ajax({
+                    url: "addproduct.php",
+                    type: "POST",
+                    data: formdata,
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                        alert(data);
+                        //$('#form1').trigger("reset");
+
+                    }
+                });
+
+
+
+            });
+
+
+
+
+
+
+
+            // alert("Wellcome to admin Page");
+        });
+    </script>
+</body>
+
+</html>

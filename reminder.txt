@@ -1,0 +1,106 @@
+<?php
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+// Include PHPMailer library files
+require 'PHPMailer/src/PHPMailer.php';
+require 'PHPMailer/src/SMTP.php';
+require 'PHPMailer/src/Exception.php';
+
+// Check if a PDF file was uploaded
+if (isset($_FILES['pdf'])) {
+    
+    // Check for upload errors first
+    if ($_FILES['pdf']['error'] !== UPLOAD_ERR_OK) {
+        echo "Upload Error: " . $_FILES['pdf']['error'];
+        exit;
+    }
+
+    $uploadDir = 'pdfs/';
+    
+    // Create the directory if it doesn't exist
+    if (!file_exists($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
+    }
+
+    // Get the file name and path
+    $fileName = basename($_FILES['pdf']['name']);
+    $filePath = $uploadDir . $fileName;
+
+    // Move the uploaded file to the destination folder
+    if (move_uploaded_file($_FILES['pdf']['tmp_name'], $filePath)) {
+        $mail = new PHPMailer(true);
+
+        try {
+            // SMTP configuration
+            $mail->isSMTP();
+            $mail->Host = 'smtp.gmail.com';              // SMTP server
+            $mail->SMTPAuth = true;                      // Enable authentication
+            $mail->Username = 'cklaha1947@gmail.com';     // Your Gmail address
+            $mail->Password = 'vvvp sirr nqvu jzwj';      // Gmail App Password (NOT your Gmail login password!)
+            $mail->SMTPSecure = 'tls';                   // Encryption - tls or ssl
+            $mail->Port = 587;                           // TCP port for TLS
+
+            // Sender and recipient settings
+            $mail->setFrom('cklaha1947@gmail.com', 'E-Commerce App');
+            $mail->addAddress('advancephysicsclass1998@gmail.com');   // Recipient email
+
+            // Email subject and body
+            $mail->Subject = 'Order Confirmation PDF';
+            $mail->Body    = 'Please find your order attached in PDF format.';
+
+            // Attach the uploaded PDF
+            $mail->addAttachment($filePath);
+
+            // Send the email
+            $mail->send();
+            echo "Email sent successfully!";
+        } catch (Exception $e) {
+            echo "Mailer Error: " . $mail->ErrorInfo;
+        }
+    } else {
+        echo "Failed to upload PDF to server.";
+    }
+
+} else {
+    echo "No file received.";
+}
+?>
+
+=======================================================================
+async function generateAndSendPDF() {
+            const {
+                jsPDF
+            } = window.jspdf;
+
+            try {
+                const canvas = await html2canvas(document.body, {
+                    scrollY: -window.scrollY,
+                    useCORS: true
+                });
+
+                const pdf = new jsPDF('p', 'pt', 'a4');
+                const imgData = canvas.toDataURL("image/png");
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const imgProps = pdf.getImageProperties(imgData);
+                const pageHeight = (imgProps.height * pageWidth) / imgProps.width;
+
+                pdf.addImage(imgData, 'PNG', 0, 0, pageWidth, pageHeight);
+
+                const blob = await pdf.output('blob');
+
+                const formData = new FormData();
+                const fileName = "order_" + Date.now() + ".pdf";
+                formData.append("pdf", blob, fileName);
+
+                const res = await fetch("send_pdf_email.php", {
+                    method: "POST",
+                    body: formData
+                });
+                const responseText = await res.text();
+                alert(responseText);
+
+            } catch (error) {
+                alert("Error generating or sending PDF: " + error.message);
+            }
+        }

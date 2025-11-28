@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>Hello, world!</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+        }
+
+        .search-btn {
+            color: white;
+            border: 1px solid white;
+            border-radius: 5px;
+            background-color: blue;
+            padding: 0px 10px;
+        }
+
+        .search-btn:hover {
+            background-color: greenyellow;
+            color: black;
+            border: 1px solid black;
+        }
+
+        .nav-item-xyz {
+            color: white;
+            font-size: 40px;
+        }
+
+        .xyz {
+            color: white;
+            margin-right: 10px;
+            text-align: center;
+        }
+
+        .xyz:hover {
+            background-color: greenyellow;
+            border-radius: 5px;
+            border: 1px solid black;
+            color: black;
+        }
+
+        .pqr {
+            background-color: greenyellow;
+            border-radius: 5px;
+            border: 1px solid black;
+            color: black;
+        }
+
+        video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Ensures the video covers the entire screen without distorting */
+        }
+
+
+        /* Text or other content overlay */
+        .overlay {
+            position: absolute;
+            top: 50%;
+            /* Center vertically */
+            left: 50%;
+            /* Center horizontally */
+            transform: translate(-50%, -50%);
+            /* Perfect centering */
+            color: white;
+            /* Text color */
+            font-size: 2rem;
+            /* Text size */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            /* Optional: adds a shadow to the text for better visibility */
+            text-align: center;
+            /* Center the text */
+            z-index: 2;
+            /* Make sure the overlay is above the video */
+        }
+
+        .overlay-form {
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 50%;
+            /* Adjust width */
+            max-width: 500px;
+            /* Ensure it doesn't grow too large */
+            background-color: yellow;
+            /* Example background */
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 4;
+            /* Make sure it stays above the background */
+
+        }
+
+        .overlay-form1 {
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 50%;
+            /* Adjust width */
+            max-width: 500px;
+            /* Ensure it doesn't grow too large */
+            background-color: yellow;
+            /* Example background */
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 4;
+            /* Make sure it stays above the background */
+
+        }
+
+
+        .overlay-formbg {
+            position: fixed;
+            /* Position fixed to the viewport */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            /* Semi-transparent background */
+            backdrop-filter: blur(10px);
+            /* Apply blur effect */
+            z-index: 3;
+            /* Ensure it stays above the content */
+            display: flex;
+            justify-content: center;
+            /* Center horizontally */
+            align-items: center;
+            /* Center vertically */
+
+        }
+
+        .overlay-formbg1 {
+            position: fixed;
+            /* Position fixed to the viewport */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            /* Semi-transparent background */
+            backdrop-filter: blur(10px);
+            /* Apply blur effect */
+            z-index: 3;
+            /* Ensure it stays above the content */
+            display: flex;
+            justify-content: center;
+            /* Center horizontally */
+            align-items: center;
+            /* Center vertically */
+
+        }
+
+        .demo {
+
+            font-size: 60px;
+            color: yellow;
+        }
+
+        .demop {
+            font-size: 15px;
+        }
+
+        .lorem {
+            border: 1px solid white;
+            border-radius: 5px;
+            background-color: transparent;
+            text-align: center;
+            padding: 10px 10px;
+        }
+
+        .lorem:hover {
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            /* Semi-transparent background */
+            backdrop-filter: blur(10px);
+            /* Apply blur effect to the background behind this element */
+            z-index: 1;
+        }
+
+        .card-img-top {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.1);
+        }
+
+        .card-img-container {
+            overflow: hidden;
+        }
+
+        .cross:hover {
+            color: black;
+
+        }
+
+        #xreg {
+            transition: transform 0.3s ease-in-out;
+            /* Smooth transition for 0.5 seconds */
+        }
+
+        #xreg:hover {
+            transform: rotate(180deg);
+        }
+
+        #xlogin {
+            transition: transform 0.3s ease-in-out;
+            /* Smooth transition for 0.5 seconds */
+        }
+
+        #xlogin:hover {
+            transform: rotate(180deg);
+        }
+
+        .smart-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #ff6ec7, #ff9a8b);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            white-space: nowrap;
+            /* ✅ Prevent text wrapping */
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+        }
+
+
+        /* Hover effect */
+        .smart-button:hover {
+            background: linear-gradient(45deg, #ff9a8b, #ff6ec7);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .smart-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .smart-button1 {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #ff6ec7, #ff9a8b);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        /* Hover effect */
+        .smart-button1:hover {
+            background: linear-gradient(45deg, #ff9a8b, #ff6ec7);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .smart-button1:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Offcanvas style */
+        .offcanvas-body {
+            background-color: #f8f9fa;
+            color: #495057;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        /* Add some spacing between elements */
+        .offcanvas-body .user-detail {
+            margin-bottom: 20px;
+        }
+
+        /* Styling for user picture */
+        .user-picture {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        /* Styling for user details labels */
+        .user-detail-label {
+            font-weight: bold;
+            color: #343a40;
+        }
+
+        /* Styling for the offcanvas header */
+        .offcanvas-header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .offcanvas-title {
+            font-size: 1.5rem;
+        }
+
+        /* Close button */
+        .btn-close {
+            background-color: #ffffff;
+        }
+
+        /* Border for user details */
+        .user-detail {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        /* Highlight user role */
+        .user-role {
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .navbar-shadow {
+            background-color: rgba(0, 0, 0, 0.9) !important;
+            transition: background-color 0.3s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div style="display: flex;flex-direction: column;justify-content: space-between;">
+        <!--navbar start-->
+        <nav class="navbar navbar-expand-lg bg-transparent fixed-top custom-navbar">
+            <div class="container-fluid d-flex justify-content-between align-items-center">
+
+                <div style="display: flex; align-items: center; gap: 0.625rem;">
+                    <img src="./images/logo.png" alt="RentEase Logo"
+                        style="width: 2.5rem; height: 2.5rem;border-radius: 50%;">
+                    <h3 style="margin: 0; color: white;">RentEasy</h3>
+                </div>
+                <form class="d-flex">
+
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="search-btn" type="submit">Search</button>
+                </form>
+
+
+
+                <button class="navbar-toggler" style="margin-top: 8px;" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a id="home" class="nav-link active xyz fd" href="#">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active xyz fd" href="#aboutus">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active xyz fd" href="#product-section">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active xyz fd" href="#products">Categories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="tocart" class="nav-link active xyz fd" href="#">Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="adminli" class="nav-link active xyz fd" href="#">Admin</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active xyz fd" id="register">Register</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active xyz fd" id="login">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active xyz fd" id="logout">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+                <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+                    User Details
+                </button>
+
+
+
+
+            </div>
+        </nav>
+
+
+    </div>
+    <!--navbar end-->
+
+
+    <!--home video start-->
+
+    <video autoplay muted loop>
+        <source src="./video/2943126-uhd_3840_2160_24fps.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+        <div>
+            <h1>Chanchal</h1>
+        </div>
+    </video>
+
+    <!--home video end-->
+
+    <!-- Overlay content (text or other elements) -->
+    <div class="overlay">
+        <a href="" id="userpic" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"
+            aria-controls="offcanvasExample" style="width: 30%;height: auto;border-radius: 50%;">
+
+        </a>
+
+        <div id="app">
+
+        </div>
+        <h1 class="demo">Techno India University</h1>
+        <div class="lorem">
+            <p class="demop">At RentEasy, we believe in smarter living without the burden of ownership.
+                Whether it's a car, a home, or tools — we make access easy and affordable.
+                Our platform connects verified owners with trusted renters seamlessly.
+                Experience convenience, flexibility, and peace of mind — only with RentEasy.</p>
+        </div>
+    </div>
+    </div>
+
+
+    <!--products section start-->
+    <div id="products" style="margin-top: 100vh;padding: 10px;">
+
+        <div style="width: 100%;height:50px;background-color: white;text-align: center;">
+
+        </div>
+        <div style="width: 100%;height:auto;background-color: black;text-align: center;">
+            <h1 style="color: white;">Category Wise Products</h1>
+        </div>
+        <hr>
+        <h2 style="text-align: start;color: black;background-color:rgb(101, 185, 18);border-radius: 50px;width: 100%;">
+            <span style="margin-left: 5%;">Category</span>
+        </h2>
+        <div id="prodcat"
+            style="width: 100%;display: flex;flex-direction: row;justify-content: space-around;flex-wrap: nowrap;overflow-x: scroll;height: 100px;align-items: center;">
+            <button style='margin-right:10px' class='smart-button1 catsubcatbtn12' id='allsubcat'>All</button>
+        </div>
+        <hr>
+        <h2 style="text-align: start;color: black;background-color:rgb(128, 226, 31);border-radius: 50px;width: 100%;">
+            <span style="margin-left: 5%;"> Sub-Category of </span><span id="catnameshow" style="color: brown;"></span>
+        </h2>
+        <div id="prodsubcat"
+            style="width: 100%;display: flex;flex-direction: row;justify-content: space-around;flex-wrap: nowrap;overflow-x: scroll;height: 80px;align-items:center;">
+
+        </div>
+        <hr>
+        <h2 style="text-align: start;color: black;background-color:rgb(128, 226, 31);border-radius: 50px;width: 100%;">
+            <span style="margin-left: 5%;"> Products </span>
+        </h2>
+        <div id="addprodshow"
+            style="display: flex;flex-direction: row;justify-content: space-around;flex-wrap: wrap;gap: 20px;"></div>
+        <hr>
+    </div>
+
+    <!--products section end-->
+    <!--All products section start-->
+    <div id="product-section">
+        <div style="width: 100%;height: auto;margin-top: 5px;margin-bottom: 5px;">
+            <img style="width: 100%;" src="./images/bn1.png" alt="">
+        </div>
+
+        <div style="width: 100%;height:auto;background-color: black;text-align: center;">
+            <h1 style="color: white;">All Products</h1>
+        </div>
+        <div id="allproducts" style="display: flex;flex-direction: row;justify-content: space-around;flex-wrap: wrap;">
+
+        </div>
+        <div style="width: 100%;height: auto;margin-top: 10px;margin-bottom: 10px;">
+            <img style="width: 100%;" src="./images/bn2.png" alt="">
+        </div>
+    </div>
+
+    <!--All products section end-->
+    <!---About Us section start--->
+    <div id="aboutus">
+        <div style="width: 100%; height: auto; background-color: black; text-align: center;">
+            <h1 style="color: white;">About Us</h1>
+        </div>
+
+        <!-- Two-column layout -->
+        <div style="display: flex; justify-content: center; align-items: center; gap: 20px; padding: 20px;">
+
+            <!-- Carousel (Left Side) -->
+            <div style="width: 50%; border: 4px solid black; height: 60vh;" id="carouselExampleCaptions"
+                class="carousel slide" data-bs-ride="carousel" data-bs-wrap="true">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3"
+                        aria-label="Slide 4"></button>
+                </div>
+
+                <div class="carousel-inner" style="height: 100%;">
+                    <div class="carousel-item active">
+                        <img src="./images/au5.jpg" class="d-block w-100" style="height: 100%; object-fit: cover;"
+                            alt="Slide 1">
+                        <div class="carousel-caption d-none d-md-block"
+                            style="background-color: rgba(255, 255, 255, 0.7); padding: 10px; border-radius: 10px;">
+                            <h5 style="color: #003366; font-weight: bold;">Welcome to RentEase</h5>
+                            <p style="color: #003366;">Your one-stop platform for hassle-free rentals — anytime,
+                                anywhere.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./images/au2.jpeg" class="d-block w-100" style="height: 100%; object-fit: cover;"
+                            alt="Slide 2">
+                        <div class="carousel-caption d-none d-md-block"
+                            style="background-color: rgba(255, 255, 255, 0.7); padding: 10px; border-radius: 10px;">
+                            <h5 style="color: #003366; font-weight: bold;">Browse Available Listings</h5>
+                            <p style="color: #003366;">From cars to apartments, find the perfect rental to match your
+                                needs.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./images/au3.jpg" class="d-block w-100" style="height: 100%; object-fit: cover;"
+                            alt="Slide 3">
+                        <div class="carousel-caption d-none d-md-block"
+                            style="background-color: rgba(255, 255, 255, 0.7); padding: 10px; border-radius: 10px;">
+                            <h5 style="color: #003366; font-weight: bold;">Easy Booking Process</h5>
+                            <p style="color: #003366;">Reserve your rental in just a few clicks with real-time
+                                availability.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./images/au4.jpg" class="d-block w-100" style="height: 100%; object-fit: cover;"
+                            alt="Slide 4">
+                        <div class="carousel-caption d-none d-md-block"
+                            style="background-color: rgba(255, 255, 255, 0.7); padding: 10px; border-radius: 10px;">
+                            <h5 style="color: #003366; font-weight: bold;">Secure and Reliable</h5>
+                            <p style="color: #003366;">Verified listings, safe transactions, and dedicated customer
+                                support.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+
+            <!-- Right side: Text Description -->
+            <div style="width: 40%;">
+                <h1 style="color: #003366; font-weight: bold;">Why Choose RentEasy?</h1>
+                <p style="color: #003366; font-size: 16px; line-height: 1.6;">
+                    At RentEase, we’re redefining the way you rent. Whether you need a car, bike, house, or equipment —
+                    our platform connects you with trusted providers for a smooth, secure, and reliable rental
+                    experience.
+                    <br><br>
+                    With a growing network, verified listings, and transparent pricing, we’re your digital partner in
+                    smart renting.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!---About Us section end--->
+    <!---Footer section end--->
+
+    <footer id="footer1" style="background-color: #111; padding: 20px; border-top: 1px solid #333;">
+        <div
+            style="max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; color: white;">
+
+            <!-- Logo and Company Name -->
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="./images/logo.png" alt="RentEase Logo" style="width: 40px; height: 40px;border-radius: 50%;">
+                <h3 style="margin: 0; color: white;">RentEasy</h3>
+            </div>
+
+            <!-- Copyright -->
+            <p style="margin: 10px 0; color: #ccc;">&copy; 2025 RentEasy. All rights reserved.</p>
+
+            <!-- Social Media Icons -->
+            <div style="display: flex; gap: 15px;">
+                <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-twitter"></i></a>
+                <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!---Footer section end--->
+
+
+
+
+    <div id="formbg" class="overlay-formbg">
+        <!--Registration page start-->
+        <form id="regform" class="overlay-form"
+            style="width: 40%;height: auto;border: 1px solid black;background-color:yellow;padding: 20px 20px;border-radius: 10px;display: flex;flex-direction: row;flex-wrap: wrap;justify-content: space-around;">
+            <div
+                style="display: flex;flex-direction: row;flex-wrap: wrap;justify-content: space-between;align-items: center;">
+                <h2 style="text-align: center;">Registration Form</h2>
+                <div id="xreg" class="cross" style="margin-left: 100px;font-size: 30px;cursor: pointer;"> <i
+                        class="fa-regular fa-circle-xmark "></i></div>
+
+            </div>
+
+            <p><label>Name: <input type="text" required name="uname" id="uname"></label></p>
+            <p><label>Email: <input type="email" required name="uemail" id="uemail"></label></p>
+            <p><label>Password: <input type="password" required name="upwd" id="upwd"></label></p>
+            <p><label>Phone No.: <input type="number" required name="uphone" id="uphone"></label></p>
+            <p><label>Address: <input type="text" required name="uaddress" id="uaddress"></label></p>
+            <p><label>PIN no.: <input type="number" required name="upin" id="upin"></label></p>
+            <p><label>Profile Image: <input type="file" required name="upic" id="upic"></label></p>
+            <p>Choose Role:
+                <select name="role" required id="role">
+                    <option value="">--choose Role--</option>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </p>
+            <p><input class="btn btn-primary" type="submit" value="Register" id="register" name="register"></p>
+
+
+            <p><a class="btn btn-success" id="tologin">Login</a></p>
+        </form>
+        <!--Registration page end-->
+
+
+    </div>
+
+    <!--login page start-->
+    <div id="formbg1" class="overlay-formbg1">
+        <!--login form start-->
+        <form id="loginform" class="overlay-form1"
+            style="width: 40%;height: auto;border: 1px solid black;background-color:yellow;padding: 20px 20px;border-radius: 10px;display: flex;flex-direction: row;flex-wrap: wrap;justify-content: space-around;">
+            <div
+                style="display: flex;flex-direction: row;flex-wrap: wrap;justify-content: space-between;align-items: center;">
+                <h2 style="text-align: center;">Login Form</h2>
+                <div id="xlogin" class="cross" style="margin-left: 100px;font-size: 30px;cursor: pointer;"> <i
+                        class="fa-regular fa-circle-xmark "></i></div>
+
+            </div>
+
+
+            <p><label>Email: <input type="email" required name="uemail" id="uemailli"></label></p>
+            <p><label>Password: <input type="password" required name="upwd" id="upwdli"></label></p>
+
+            <p>Choose Role:
+                <select name="role" required id="roleli">
+                    <option value="">--choose Role--</option>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </p>
+
+            <p><a class="btn btn-primary" id="toregister">Register</a></p>
+            <p><input class="btn btn-success" type="submit" value="Login" id="login" name="login"></p>
+        </form>
+        <!--login form end-->
+    </div>
+
+    <!--login page end-->
+
+
+    <!--success msg start-->
+    <div id="successmsg" style="display: none;">
+        <h4>You are successfully Registered.</h4>
+    </div>
+    <!--success msg end-->
+
+    <!--error msg start-->
+    <div id="errormsg" style="display: none;">
+        <h1>Oops'</h1>
+        <h4>Email or Phone Already Exists.</h4>
+    </div>
+    <!--error msg end-->
+    <input type="hidden" name="uidlogin" id="uidlogin" value="" readonly>
+    <input type="hidden" name="rolelogin" id="rolelogin" value="" readonly>
+
+
+    <!--offcanvas start-->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasExampleLabel">User Details</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body" id="offcanvas-user-details">
+            <div class="text-center" id="uimg2">
+                <!-- User Picture -->
+
+            </div>
+
+
+            <div class="user-detail">
+                <div class="d-flex justify-content-between">
+                    <span class="user-detail-label">User ID: </span>
+                    <span>
+                        <input type="text" name="uidlogin" id="uid3" value="" readonly>
+                    </span>
+                </div>
+            </div>
+
+            <div class="user-detail">
+                <div class="d-flex justify-content-between">
+                    <span class="user-detail-label">Name:</span>
+                    <span id="uname2"></span>
+                </div>
+            </div>
+
+
+            <div class="user-detail">
+                <div class="d-flex justify-content-between">
+                    <span class="user-detail-label">Email:</span>
+                    <span id="uemail2"></span>
+                </div>
+            </div>
+
+
+            <div class="user-detail">
+                <div class="d-flex justify-content-between">
+                    <span class="user-detail-label">Phone:</span>
+                    <span id="uphone2"></span>
+                </div>
+            </div>
+
+
+            <div class="user-detail">
+                <div class="d-flex justify-content-between">
+                    <span class="user-detail-label">User Role:</span>
+                    <span id="urole2"></span>
+                </div>
+            </div>
+
+
+            <div class="user-detail">
+                <div class="d-flex justify-content-between">
+                    <span class="user-detail-label">Address:</span>
+                    <span id="uaddress2"></span>
+                </div>
+            </div>
+
+
+            <div class="user-detail">
+                <div class="d-flex justify-content-between">
+                    <span class="user-detail-label">Pin Code:</span>
+                    <span id="upin2"></span>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+
+    <!--offcanvas end-->
+
+
+
+
+
+
+
+    <script src="./js/jquery-3.7.1.min.js"></script>
+    <script>
+        //navbar-dark when scrolling:-
+
+        let navbar = document.querySelector('.custom-navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 0) {
+                navbar.classList.add('navbar-shadow');
+            } else {
+                navbar.classList.remove('navbar-shadow');
+            }
+        });
+
+
+        $(document).ready(function () {
+
+            //all products renduring from database:-
+            function loadallproducts(page) {
+                $.ajax({
+                    url: "ajax-pagination.php",
+                    type: "POST",
+                    data: { page_no: page },
+                    success: function (data) {
+                        if (data) {
+                            $("#pagination").remove();
+                            $("#allproducts").append(data);
+                        } else {
+                            $("#ajaxbtn").html("Finished");
+                            $("#ajaxbtn").prop("disabled", true);
+                        }
+                    }
+                });
+            }
+            loadallproducts();
+            //Add Click Event on ajaxbtn:-
+            $(document).on("click", "#ajaxbtn", function () {
+                $("#ajaxbtn").html("Loading.....");
+                var pid = $(this).data("id");
+                loadallproducts(pid);
+            });
+
+            $.ajax({
+                url: "sessioncheck.php",
+                type: "POST",
+                success: function (data) {
+                    var response = JSON.parse(data);  // Parse the JSON response
+
+                    if (response.status === 'success') {
+                        // Handle successful login
+                        //alert("Logged in as " + response.uname);
+                        // Use other response data as needed
+                        console.log("User Email: " + response.uemail);
+                        console.log("User Phone: " + response.uphone);
+                        console.log("User PIN: " + response.upin);
+                        console.log("User ID: " + response.uid);
+                        console.log("User role: " + response.role);
+                        console.log("User upic: " + response.upic);
+                        console.log("User uaddress: " + response.uaddress);
+                        $('#uidlogin').val(response.uid);
+                        $('#uid3').val(response.uid);
+                        $('#rolelogin').val(response.role);
+                        var a = $('#uidlogin').val();
+                        //alert(a);
+
+                        $.ajax({
+                            url: "userdetailscartpage.php", // PHP file that processes the login
+                            type: "POST",
+                            data: {
+                                cartuid: a
+                            },
+                            success: function (data) {
+                                var response = JSON.parse(data); // Parse the JSON response
+
+                                if (response.status === 'success') {
+                                    // Handle successful login
+                                    //alert("Logged in as " + response.uname);
+                                    // Use other response data as needed
+                                    console.log("**************************");
+                                    console.log("User Email: " + response.uname);
+                                    console.log("User Phone: " + response.uphone);
+                                    console.log("User PIN: " + response.upin);
+                                    console.log("User ID: " + response.uid);
+                                    console.log("User role: " + response.role);
+                                    console.log("User upic: " + response.upic);
+                                    console.log("User uaddress: " + response.uaddress);
+
+
+                                    //$('#uname1').append(response.uname);
+                                    $('#uname2').append(response.uname);
+                                    $('#uemail2').append(response.uemail);
+                                    $('#uphone2').append(response.uphone);
+                                    $('#urole2').append(response.role);
+                                    $('#uaddress2').append(response.uaddress);
+                                    $('#upin2').append(response.upin);
+
+
+
+
+
+                                    // Redirect to another page or show appropriate content
+                                } else {
+                                    // Handle failed login
+                                    alert(response.message);
+                                }
+                            }
+                        });
+
+                        $.ajax({
+                            url: "userpictocartpage.php", // PHP file that processes the login
+                            type: "POST",
+                            data: {
+                                cartuid: a
+                            },
+                            success: function (data) {
+                                $('#uimg2').append(data);
+                                $('#userpic').append(data);
+                            }
+                        });
+
+
+                        // Redirect to another page or show appropriate content
+                    } else {
+                        // Handle failed login
+                        alert(response.message);
+                    }
+                }
+            });
+
+
+            /*   $('#regform').hide();
+              $('#formbg').hide();
+  
+             $('#loginform').hide();
+              $('#formbg1').hide();  */
+            $('#loginform,#formbg,#regform,#formbg1').hide()
+
+
+
+
+
+            //hover effect stay:-
+            $('.fd').click(function () {
+                $('.fd').removeClass('pqr');
+                $(this).addClass('pqr');
+            });
+
+            var app = document.getElementById('app');
+
+            var typewriter = new Typewriter(app, {
+                loop: true,
+                delay: 75,
+            });
+
+            typewriter
+                .pauseFor(1500)
+                .typeString('Why own? Rent smarter.')
+                .pauseFor(1000)
+                .deleteChars(24)
+                .typeString('<strong><span style="color:greenyellow;">Chanchal Kr. Laha</span> - Get what you need, when you need.</strong>')
+                .pauseFor(1500)
+                .deleteChars(79)
+                .typeString('<strong><span style="color:skyblue;">Sayan Mandal</span> - Rent with ease and trust.</strong>')
+                .pauseFor(2000)
+                .start();
+
+
+
+
+
+
+
+            //product category fetch:-
+            function loadproductcatname() {
+                $.ajax({
+                    url: "showprod.php",
+                    type: "POST",
+                    success: function (data) {
+                        $('#prodcat').append(data);
+                    }
+                });
+            }
+            loadproductcatname();
+
+            //product Sub-category fetch:-
+            function loadproductsubcatname() {
+                $.ajax({
+                    url: "showprodsubcat.php",
+                    type: "POST",
+                    success: function (data) {
+                        $('#prodsubcat').append(data);
+                    }
+                });
+            }
+            loadproductsubcatname();
+
+            //all subcat btn -all btn:-
+
+
+
+            //All-button:-
+            $('#allsubcat').click(function () {
+                //$('#prodsubcat').empty().append(data);
+                $.ajax({
+                    url: "showprodsubcat1.php",
+                    type: "POST",
+                    success: function (data) {
+                        //$('#prodsubcatall').append(data);
+                        $('#prodsubcat').empty().append(data);
+                    }
+                });
+            });
+
+
+            $('#prodcat').on('click', '.catsubcatbtn', function () {
+                var b = $(this).attr('id');
+                //alert(b);
+                //console.log(b);
+                $.ajax({
+                    url: "getcatname.php",
+                    type: "POST",
+                    data: { catid: b },
+                    success: function (data) {
+                        //$('#catnameshow').html(data).slideUp();
+                        //$('#catnameshow').html(data).slideToggle();
+                        $('#catnameshow').fadeOut().empty().append(data).fadeIn();
+                    }
+                });
+                $.ajax({
+                    url: "showsubcat.php",
+                    type: "POST",
+                    data: { catid: b },
+                    success: function (data) {
+                        //$('#prodsubcat').append(data);
+                        //$('#prodsubcat').show();
+                        $('#prodsubcat').empty().append(data);
+                        console.log(data);
+
+                    }
+                });
+            });
+
+            //show products using subcatid:-
+            $('#prodsubcat').on('click', '.subcatbtn', function () {
+                var c = $(this).attr('id');
+                //alert(c);
+                //console.log(c);
+
+                $.ajax({
+                    url: "showproductsusingsubcatid.php",
+                    type: "POST",
+                    data: { subcatid: c },
+                    success: function (data) {
+                        $('#addprodshow').empty();
+                        $('#addprodshow').append(data);
+                    }
+                });
+            });
+
+            setTimeout(function () {
+                $('#loginform').slideDown();
+                $('#formbg1').fadeIn("slow");
+            }, 4000);
+
+
+
+            /*  $('#register').click(function () {
+                 $('#regform').slideToggle();
+                 $('#formbg').fadeToggle("slow");
+                 $('#loginorm').slideUp();
+                 $('#formbg1').fadeOut("slow");
+             });
+ 
+             $('#login').click(function () {
+                 $('#loginform').slideToggle();
+                 $('#formbg1').fadeToggle("slow");
+                 $('#regform').slideUp();
+                 $('#formbg').fadeOut("slow");
+             }); */
+
+            // Function to toggle forms
+            function toggleForms(showForm, showBg, hideForm, hideBg) {
+                $(showForm).slideToggle();
+                $(showBg).fadeToggle("slow");
+                $(hideForm).slideUp();
+                $(hideBg).fadeOut("slow");
+            }
+
+            // Register button click event
+            $('#register').click(function () {
+                toggleForms('#regform', '#formbg', '#loginform', '#formbg1');
+            });
+
+            // Login button click event
+            $('#login').click(function () {
+                toggleForms('#loginform', '#formbg1', '#regform', '#formbg');
+            });
+
+            //x-fadeout:-
+            function fadeoutForms(x, y) {
+                $(x).slideUp();
+                $(y).fadeOut("slow");
+            }
+
+            // Register button click event
+            $('#xreg').click(function () {
+                fadeoutForms('#regform', '#formbg');
+            });
+
+            // Login button click event
+            $('#xlogin').click(function () {
+                fadeoutForms('#loginform', '#formbg1');
+            });
+
+
+            //outside click fadeout function:-
+
+            /* $('#formbg').click(function(){
+                $('#regform').slideUp();
+                $('#formbg').fadeOut("slow");
+            });
+            $('#formbg1').click(function(){
+                $('#loginform').slideUp();
+                $('#formbg1').fadeOut("slow");
+            }); */
+
+            //login-registration toggle:-
+
+            $('#tologin').click(function () {
+                $('#regform').slideUp();
+                $('#formbg').fadeOut("slow");
+                $('#loginform').slideDown();
+                $('#formbg1').fadeIn("slow");
+            });
+            $('#toregister').click(function () {
+                $('#loginform').slideUp();
+                $('#formbg1').fadeOut("slow");
+                $('#regform').slideDown();
+                $('#formbg').fadeIn("slow");
+            });
+
+
+            //registration form data submit:-
+            $('#regform').on("submit", function (e) {
+                e.preventDefault();
+
+                var uname = $('#uname').val();
+                var uemail = $('#uemail').val();
+                var upwd = $('#upwd').val();
+                var uphone = $('#uphone').val();
+                var uaddress = $('#uaddress').val();
+                var upin = $('#upin').val();
+                var role = $('#role').val();
+                var formData = new FormData(this);
+
+                formData.append("uname", uname);
+                formData.append("uemail", uemail);
+                formData.append("upwd", upwd);
+                formData.append("uphone", uphone);
+                formData.append("uaddress", uaddress);
+                formData.append("upin", upin);
+                formData.append("role", role);
+
+                $.ajax({
+                    url: "regins.php",
+                    type: "POST",
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                        if (data == 1) {
+                            $('#regform').slideUp();
+                            $('#formbg').fadeOut();
+                            $('#regform').trigger("reset"); //alternative of preventdefault() - method.
+
+                            $('#successmsg').slideDown();
+                            setTimeout(function () {
+                                $('#successmsg').slideUp();
+                            }, 4000);
+                        } else if (data == 0) {
+                            $('#regform').trigger("reset");
+                            $('#errormsg').slideDown();
+                            setTimeout(function () {
+                                $('#errormsg').slideUp();
+                            }, 4000);
+                        } else if (data == 2) {
+                            alert("Choose valid image.");
+                        }
+                    }
+                });
+            })
+
+
+            /*  //login form data submit:-
+             $('#loginform').on("submit", function (e) {
+                e.preventDefault();
+               
+                $.ajax({
+                    url: "login.php",
+                    type: "POST",
+                    data: $('#loginform').serialize(),
+                    success: function (data) {
+                        if (data != '') {
+                            $('#loginform').slideUp();
+                            $('#formbg1').fadeOut();
+                            alert("Logged In."+data);
+
+
+                        } else{
+                            alert("Log In Failed.");
+                        }
+                    }
+                });
+            }); */
+
+            $('#loginform').on("submit", function (e) {
+                e.preventDefault();  // Prevent default form submission
+
+                $.ajax({
+                    url: "login.php",  // PHP file that processes the login
+                    type: "POST",
+                    data: $('#loginform').serialize(),
+                    success: function (data) {
+                        var response = JSON.parse(data);  // Parse the JSON response
+
+                        if (response.status === 'success') {
+                            // Handle successful login
+                            alert("Logged in as " + response.uname);
+                            // Use other response data as needed
+                            console.log("User Email: " + response.uemail);
+                            console.log("User Phone: " + response.uphone);
+                            console.log("User PIN: " + response.upin);
+                            console.log("User ID: " + response.uid);
+                            console.log("User role: " + response.role);
+                            console.log("User upic: " + response.upic);
+                            console.log("User uaddress: " + response.uaddress);
+                            $('#uidlogin').val(response.uid);
+                            $('#rolelogin').val(response.role);
+                            $('#loginform').slideUp();
+                            $('#formbg1').fadeOut();
+
+                            // Redirect to another page or show appropriate content
+                        } else {
+                            // Handle failed login
+                            alert(response.message);
+                        }
+                    }
+                });
+            });
+
+            /*  $('#addprodshow').on('click','.prodcommonclass',function(){
+                 var product_id = $(this).attr('id');
+                 var user_id =  $('#uidlogin').val();
+ 
+                 //alert(user_id);
+                 //console.log(product_id);
+                 //console.log(user_id);
+                 $.ajax({
+                     url: "cartins.php",
+                     type: "POST",
+                     data: {product_id:product_id,user_id:user_id},
+                     success: function(data){
+                         if (data == 1) {
+                             alert("Product added to Cart Successfully.");
+                         } else if (data == 0){
+                             alert("Product is already present in cart.");
+                         } else if (data == 2){
+                             alert("Please Login First.");
+                         } 
+                     }
+                 });
+             }); */
+
+
+            //add to cart:-
+            $('#addprodshow,#allproducts').on('click', '.prodcommonclass', function () {
+                var product_id = $(this).attr('id');
+                var user_id = $('#uidlogin').val();
+                if (user_id != 0) {
+                    $.ajax({
+                        url: "cartins.php",
+                        type: "POST",
+                        data: { product_id: product_id, user_id: user_id },
+                        success: function (data) {
+                            if (data == 1) {
+                                alert("Product added to Cart Successfully.");
+                            } else if (data == 0) {
+                                alert("Product is already present in cart.");
+                            } else if (data == 2) {
+                                alert("Please Login First.");
+                            }
+                        }
+                    });
+                } else {
+                    alert("Please Login First.");
+                }
+
+                //alert(user_id);
+                //console.log(product_id);
+                //console.log(user_id);
+
+            });
+
+
+
+            // user-admin restriction functionality:-
+            $('#adminli').click(function () {
+                //var product_id = $(this).attr('id');
+                var user_id = $('#uidlogin').val();
+                var role = $('#rolelogin').val();
+
+                if (role === 'admin') {
+                    //alert("Wellcome to admin Page");
+                    // Redirect to another page
+                    //window.location.href = 'index.php?data=' + encodeURIComponent(user_id);
+                    window.location.href = 'index.php';
+
+                } else {
+                    alert("you are not admin.");
+                }
+
+                //alert(user_id);
+                //console.log(product_id);
+                //console.log(user_id);
+
+            });
+
+
+            // cart-page  functionality:-
+            $('#tocart').click(function () {
+                //var product_id = $(this).attr('id');
+                //var user_id = $('#uidlogin').val();
+                var role = $('#rolelogin').val();
+
+                if (role === 'admin' || role === 'user') {
+                    //alert("Wellcome to admin Page");
+                    // Redirect to another page
+                    window.location.href = 'cart.php';
+
+                } else {
+                    alert("Login First.");
+                }
+
+                //alert(user_id);
+                //console.log(product_id);
+                //console.log(user_id);
+
+            });
+
+
+
+
+
+
+
+
+
+        });
+
+
+
+
+
+
+
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
+</body>
+
+</html>
